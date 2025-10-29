@@ -1,0 +1,778 @@
+/* ==========================================================================
+   1. Importação de Fontes e Variáveis
+   ========================================================================== */
+
+/* Importando a fonte Poppins do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    /* Paleta de Cores do Projeto */
+    --primary-color: #005A9C;   /* Azul principal (tech) */
+    --secondary-color: #FF6B6B; /* Cor de destaque/CTA (vibrante) */
+    --dark-color: #2C3E50;      /* Texto escuro */
+    --light-color: #FFFFFF;     /* Branco */
+    --background-color: #F8F9FA; /* Fundo levemente cinza */
+    --error-color: #dc3545; /* Um vermelho para alertas*/
+}
+
+/* ==========================================================================
+   2. Reset e Estilos Globais (Mobile First)
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Faz o cálculo de tamanho das caixas ser mais intuitivo */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--dark-color);
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto; /* Centraliza o container */
+}
+
+a {
+    text-decoration: none; /* Remove o sublinhado de todos os links */
+    color: var(--primary-color);
+}
+
+ul {
+    list-style: none; /* Remove as bolinhas das listas */
+}
+
+/* Estilo de Foco Visível (Acessibilidade WCAG 2.1) */
+:focus-visible {
+    outline: 3px solid var(--primary-color); /* Borda azul clara ao focar com Tab */
+    outline-offset: 2px; /* Pequeno espaço entre o elemento e a borda */
+    box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.4); /* Brilho suave */
+    border-radius: 3px; /* Borda levemente arredondada */
+}
+
+/* Remove o outline padrão se o :focus-visible for suportado, 
+   para não ter duas bordas */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ==========================================================================
+   3. Estilização do Cabeçalho (Header)
+   ========================================================================== */
+
+header {
+    background-color: var(--light-color);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky; /* Faz o header ficar fixo no topo ao rolar */
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between; /* Coloca um item na esquerda e outro na direita */
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem; /* 1rem = 16px, então 1.5rem = 24px */
+    font-weight: 700; /* Negrito */
+    color: var(--primary-color);
+}
+
+/* Escondendo a navegação principal em telas pequenas por padrão */
+/* Vamos ativá-la com um botão (hamburger) usando JavaScript mais tarde */
+header nav {
+    display: none; 
+}
+
+/* Estilização básica para os links (pensando no futuro menu mobile) */
+header nav a {
+    color: var(--dark-color);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    display: block;
+}
+
+header nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* ==========================================================================
+   4. Estilização da Seção Hero
+   ========================================================================== */
+
+#hero {
+    /* Usaremos uma imagem de fundo para impacto visual */
+    background-image: linear-gradient(rgba(0, 90, 156, 0.8), rgba(44, 62, 80, 0.8)), url('../images/hero-background.jpg');
+    background-size: cover; /* Faz a imagem cobrir toda a área da seção */
+    background-position: center; /* Centraliza a imagem */
+    
+    color: var(--light-color); /* Define a cor do texto para branco */
+    padding: 5rem 0; /* Espaçamento interno generoso (80px em cima/baixo) */
+    text-align: center; /* Centraliza todo o texto */
+}
+
+#hero h1 {
+    font-size: 2.5rem; /* Tamanho grande para o título principal (40px) */
+    margin-bottom: 1rem; /* Margem inferior para separar do parágrafo */
+}
+
+#hero p {
+    font-size: 1.1rem; /* Tamanho de fonte um pouco maior para a descrição */
+    margin-bottom: 2rem; /* Margem inferior para separar do botão */
+    max-width: 600px; /* Evita que o texto fique muito largo em telas maiores */
+    margin-left: auto;  /* Esses dois 'auto' centralizam o parágrafo quando */
+    margin-right: auto; /* ele tem um max-width definido */
+}
+
+/* Estilização do Botão de Chamada para Ação (Call to Action) */
+.cta-button {
+    display: inline-block; /* Permite aplicar padding e manter o alinhamento */
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    padding: 0.8rem 2rem; /* Espaçamento interno do botão (12.8px e 32px) */
+    border-radius: 5px; /* Bordas arredondadas */
+    font-weight: 700; /* Texto em negrito */
+    text-transform: uppercase; /* Transforma o texto em maiúsculas */
+    transition: all 0.3s ease; /* Animação suave para o efeito hover */
+}
+
+.cta-button:hover {
+    transform: translateY(-3px); /* Move o botão 3px para cima */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Adiciona uma sombra para profundidade */
+}
+
+/* ==========================================================================
+   5. Estilos de Seções 
+   ========================================================================== */
+
+/* Adicionando um espaçamento padrão para todas as seções */
+section {
+    padding: 4rem 0; /* Espaçamento vertical (64px) */
+    text-align: center; /* Centraliza o texto por padrão */
+}
+
+/* Ajuste para a seção Hero que já tinha um padding específico */
+#hero {
+    padding: 5rem 0;
+}
+
+section h2 {
+    font-size: 2rem; /* Tamanho do título da seção (32px) */
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+/* Remove a borda do topo da primeira seção após o Hero */
+#sobre-nos {
+    padding-top: 2rem;
+}
+
+/* ==========================================================================
+   6. Estilos dos Cards de Projeto
+   ========================================================================== */
+.projetos-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Em mobile, uma coluna (ocupa 100% da largura) */
+    gap: 1.5rem; /* Espaço entre os cards */
+    margin-top: 2rem;
+}
+
+.projeto-card {
+    background-color: var(--light-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Garante que a imagem não vaze das bordas arredondadas */
+    text-align: left; /* Alinha o texto do card à esquerda */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projeto-card:hover {
+    transform: translateY(-5px); /* Efeito de flutuar */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.projeto-card img {
+    width: 100%; /* Faz a imagem ocupar toda a largura do card */
+    height: 200px;
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+}
+
+.projeto-card h3, .projeto-card p {
+    padding: 0 1.5rem; /* Espaçamento lateral para o texto */
+}
+
+.projeto-card h3 {
+    margin-top: 1.5rem;
+    color: var(--dark-color);
+}
+
+.projeto-card p {
+    padding-bottom: 1.5rem;
+    color: #555;
+}
+
+/* ==========================================================================
+   7. Estilos das Seções de Contato, Voluntariado e Doações
+   ========================================================================== */
+
+#contato, #voluntariado, #doacoes {
+    background-color: #e9ecef; /* Um fundo levemente diferente para destacar */
+}
+
+.contato-info p, .doacoes-info {
+    margin-top: 1.5rem;
+}
+
+.doacoes-info ul {
+    margin-top: 1rem;
+    text-align: left;
+    display: inline-block; /* Faz a lista se ajustar ao conteúdo e ser centralizada */
+}
+
+.doacoes-info li {
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   8. Estilização do Formulário de Cadastro
+   ========================================================================== */
+
+#cadastro-form {
+    padding: 4rem 0;
+}
+
+form {
+    max-width: 700px; /* Define uma largura máxima para o formulário */
+    margin: 2rem auto 0 auto; /* Centraliza o formulário na seção */
+    background-color: var(--light-color);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+fieldset {
+    border: 1px solid #ddd; /* Borda sutil para o grupo de campos */
+    border-radius: 5px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+legend {
+    padding: 0 0.5rem; /* Espaçamento para o título do grupo não ficar colado na borda */
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Estilos para cada campo (input) e sua etiqueta (label) */
+form div {
+    margin-bottom: 1.5rem; /* Espaço entre os campos */
+}
+
+label {
+    display: block; /* Faz a etiqueta ocupar uma linha inteira */
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-align: left; /* Alinha o texto da etiqueta à esquerda */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"] {
+    width: 100%; /* Ocupa 100% da largura do container */
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif; /* Usa a mesma fonte do site */
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito de foco quando o usuário clica no campo */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus {
+    outline: none; /* Remove a borda padrão do navegador */
+    border-color: var(--primary-color); /* Destaca a borda com a cor principal */
+    box-shadow: 0 0 5px rgba(0, 90, 156, 0.3); /* Adiciona um brilho sutil */
+}
+
+/* Estilização do botão de envio */
+form button[type="submit"] {
+    width: 100%; /* Faz o botão ocupar a largura total */
+    padding: 1rem; /* Botão maior e mais fácil de clicar */
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   9. Media Queries (Responsividade para Tablets e Desktops)
+   ========================================================================== */
+
+/* === Estilos para Tablets (a partir de 768px de largura) === */
+@media (min-width: 768px) {
+    
+    /* Ajustes Gerais */
+    section h2 {
+        font-size: 2.5rem; /* Aumenta o tamanho dos títulos de seção */
+    }
+
+    /* Cabeçalho e Navegação */
+    header nav {
+        display: block; /* FAZ O MENU DE NAVEGAÇÃO APARECER! */
+    }
+
+    header nav ul {
+        display: flex; /* Alinha os itens do menu horizontalmente */
+    }
+
+    header nav a {
+        padding: 0.5rem 1rem;
+    }
+
+    /* Seção Hero */
+    #hero h1 {
+        font-size: 3.5rem; /* Título principal maior */
+    }
+
+    /* Grid de Projetos */
+    .projetos-grid {
+        grid-template-columns: repeat(2, 1fr); /* Cria um grid de 2 colunas */
+    }
+
+    /* Formulário */
+    form {
+        text-align: left; /* Alinha o conteúdo do form à esquerda */
+    }
+
+    form button[type="submit"] {
+        width: auto; /* Botão volta ao tamanho do conteúdo */
+        padding: 0.8rem 2rem;
+    }
+}
+
+
+/* === Estilos para Desktops (a partir de 1024px de largura) === */
+@media (min-width: 1024px) {
+
+    /* Seção Hero */
+    #hero .container {
+        text-align: left; /* Garante que o container interno herde o alinhamento */
+        display: flex; /* Para centralizar o conteúdo verticalmente na área expandida */
+        align-items: center; /* Centraliza verticalmente o hero-content */
+        min-height: 450px; /* Garante uma altura mínima para o hero-content */
+    }
+
+    .hero-content {
+        max-width: 50%; /* Faz o conteúdo ocupar apenas metade da largura do container */
+        text-align: left; /* Alinha o texto da caixa de conteúdo à esquerda */
+    }
+    
+    #hero h1 {
+        font-size: 4rem; /* Título principal ainda maior para desktops */
+        margin-bottom: 1.5rem;
+    }
+
+    #hero p {
+        font-size: 1.25rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .projetos-grid {
+        grid-template-columns: repeat(3, 1fr); /* Cria um grid de 3 colunas */
+    }
+
+    /* Formulário com campos lado a lado */
+    form .form-group-inline {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    form .form-group-inline > div {
+        flex: 1; /* Faz cada campo ocupar metade do espaço */
+    }
+}
+
+/* ==========================================================================
+   10. Estilos de Validação de Formulário
+   ========================================================================== */
+
+/* Estilo para a mensagem de erro (oculta por padrão) */
+.error-message {
+    color: var(--error-color);
+    font-size: 0.875rem; /* 14px */
+    margin-top: 0.25rem; /* 4px */
+    text-align: left;
+    display: none; /* Oculta por padrão */
+}
+
+/* Quando o JS adicionar a classe 'invalid' ao <div> pai do input */
+form div.invalid .error-message {
+    display: block; /* Mostra a mensagem de erro */
+}
+
+form div.invalid input {
+    border-color: var(--error-color); /* Borda vermelha no input */
+    background-color: #fff8f8; /* Fundo levemente avermelhado */
+}
+
+/* Ajusta o foco para manter o estilo de erro */
+form div.invalid input:focus {
+    border-color: var(--error-color);
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.3); /* Brilho vermelho no foco */
+}
+
+/* ==========================================================================
+   11. Estilos do Novo Header (Barra do Topo)
+   ========================================================================== */
+
+header {
+    /* Sobrescrevemos o padding anterior */
+    padding: 0.75rem 0; /* Um pouco menor */
+}
+
+header .container {
+    /* Usamos flexbox para alinhar os 3 itens */
+    display: flex;
+    justify-content: space-between; /* Itens nas pontas e no centro */
+    align-items: center;
+}
+
+/* Estilo do Botão Hambúrguer */
+.hamburger {
+    display: block;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1010; /* Garante que fique acima de tudo */
+}
+
+.hamburger-line {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--dark-color);
+    margin: 5px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Logo no Header */
+.logo-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+
+/* ==========================================================================
+   12. Estilos do Menu Lateral (Sidebar) e Overlay
+   ========================================================================== */
+
+.sidebar-nav {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    height: 100vh; 
+    width: 280px; 
+    background-color: var(--dark-color);
+    padding: 0 2rem; /* <--- Padding SÓ nos lados */
+    z-index: 2000; 
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    /* NOVAS LINHAS: */
+    display: flex;
+    flex-direction: column; 
+}
+
+/* ESTADO ATIVO: Quando o JS adicionar a classe .active */
+.sidebar-nav.active {
+    transform: translateX(0); /* Move o menu para dentro da tela */
+    box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+}
+
+.logo-sidebar {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--light-color);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 2rem;
+    padding-top: 2rem;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    /* NOVAS LINHAS: */
+    flex-grow: 1; /* Faz a lista crescer e ocupar o espaço */
+    margin-bottom: 1rem; /* Espaço antes do interruptor */
+}
+
+.sidebar-nav li {
+    margin-bottom: 1rem;
+}
+
+.sidebar-nav a {
+    color: var(--light-color);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.5rem;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Overlay (fundo escuro) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1999; /* Fica abaixo do menu, mas acima do site */
+    
+    /* Começa escondido */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+/* ESTADO ATIVO: Quando o JS adicionar a classe .active */
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================================================
+   13. Ajustes no Layout Principal
+   ========================================================================== */
+
+/* No mobile, precisamos "empurrar" o header para baixo
+   pois o menu de desktop não está mais lá */
+@media (max-width: 767px) {
+}
+
+/* Ajusta o antigo menu de desktop que foi removido */
+@media (min-width: 768px) {
+    /* Remove o display: block que tínhamos para o menu antigo */
+    header nav {
+        display: none; 
+    }
+
+    
+}
+
+/* ==========================================================================
+   14. Estilos do Interruptor de Modo Escuro
+   ========================================================================== */
+
+.theme-switcher-wrapper {
+    width: 100%;
+    padding: 0 2rem; /* Mantém o padding lateral */
+    color: var(--light-color); /* Pode precisar ajustar no dark mode se usar variável */
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box; 
+    /* NOVOS MARGINS: */
+    margin-top: 2rem;    /* Espaço depois do logo */
+    margin-bottom: 2rem; /* Espaço antes da lista de links */
+}
+
+.theme-switcher {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.theme-switcher input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc; /* Cor do slider desligado */
+    transition: .4s;
+    border-radius: 28px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color); /* Cor do slider ligado */
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px); /* Move a bolinha */
+}
+
+/* ==========================================================================
+   15. Regras de Acessibilidade (Modo Escuro / Alto Contraste)
+   ========================================================================== */
+
+/* Transição suave de cores */
+body, .sidebar-nav, .projeto-card, input, header {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* * 1. Define as novas variáveis de CORRIGIDAS quando o <body> tem a classe "dark-mode".
+ */
+body.dark-mode {
+    /* Cores de Fundo */
+    --background-color: #1a1a1a; /* Fundo principal bem escuro */
+    --light-color: #2c2c2c; /* Fundo dos cards (antigo branco) */
+    
+    /* === CORREÇÃO DE CONTRASTE (Variáveis Claras) === */
+    
+    /* Texto principal (agora quase branco puro para legibilidade máxima) */
+    --dark-color: #f5f5f5; 
+    
+    /* Texto secundário (um pouco mais claro) */
+    --mid-gray: #c0c0c0;
+    
+    /* Cor de destaque (substituindo o azul escuro por um azul claro acessível) */
+    /* Isso afetará H2, legendas, etc. */
+    --primary-color: #58a6ff; 
+    
+    /* Cor do Logo (para contraste máximo) */
+    --logo-color: #ffffff;    /* Branco puro */
+}
+
+
+/* * 2. Aplica as novas variáveis aos elementos
+ */
+
+body.dark-mode {
+    background-color: var(--background-color);
+    color: var(--dark-color);
+}
+
+body.dark-mode .sidebar-nav {
+    background-color: #222; /* Um pouco diferente do fundo */
+    color: var(--dark-color);
+}
+
+body.dark-mode .sidebar-nav a {
+    color: var(--dark-color);
+}
+
+body.dark-mode .sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* === CORREÇÃO: Aplica a variável de logo correta === */
+body.dark-mode .logo-sidebar,
+body.dark-mode .logo-header {
+    color: var(--logo-color); /* Usa o branco puro */
+}
+
+body.dark-mode header {
+    background-color: var(--light-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .hamburger-line {
+    background-color: var(--dark-color);
+}
+
+/* Cards e Formulários */
+body.dark-mode .projeto-card,
+body.dark-mode form {
+    background-color: var(--light-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* === CORREÇÃO: Títulos e Textos de Cards e Hero === */
+
+/* 1. Corrige TODO o texto dentro da seção Hero */
+body.dark-mode #hero h1,
+body.dark-mode #hero p {
+    color: #f5f5f5; 
+}
+
+/* 2. Corrige o TÍTULO dos cards */
+body.dark-mode .projeto-card h3 {
+    color: var(--dark-color);
+}
+
+/* 3. Corrige o PARÁGRAFO dos cards */
+body.dark-mode .projeto-card p {
+    color: var(--mid-gray);
+}
+
+/* 4. Corrige o texto "Modo Escuro" no menu lateral */
+body.dark-mode .theme-switcher-wrapper span {
+    color: var(--dark-color);
+}
+
+/* 5. Corrige a cor do texto principal dos parágrafos em geral */
+body.dark-mode p {
+    color: var(--mid-gray);
+}
+/* === FIM DAS CORREÇÕES === */
+
+
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="tel"],
+body.dark-mode input[type="date"] {
+    background-color: #333;
+    color: var(--dark-color);
+    border-color: #444;
+}
+
+body.dark-mode input[type="text"]:focus,
+body.dark-mode input[type="email"]:focus,
+body.dark-mode input[type="tel"]:focus,
+body.dark-mode input[type="date"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 90, 156, 0.5);
+}
+
+body.dark-mode legend {
+    color: var(--primary-color);
+}
+
+body.dark-mode #contato, 
+body.dark-mode #voluntariado, 
+body.dark-mode #doacoes {
+    background-color: #222;
+}
